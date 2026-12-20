@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scuola Media Rosso di San Secondo - Testimonianza #2 • Ex Alunno (2023–2026)</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #2563eb;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --card-bg: #ffffff;
+            --highlight: #eff6ff;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 1.5rem 4rem 1.5rem;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.35rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.1rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.92;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: -2.2rem auto 3rem auto;
+            padding: 0 1.2rem;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1rem;
+        }
+
+        .nav-pill {
+            background-color: white;
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: all 0.2s;
+        }
+
+        .nav-pill:hover {
+            background-color: var(--accent);
+            color: #1e293b;
+        }
+
+        .audio-box {
+            background-color: var(--card-bg);
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border-left: 6px solid var(--accent);
+        }
+
+        .audio-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .audio-info h3 {
+            margin: 0 0 0.25rem 0;
+            color: var(--primary);
+            font-size: 1.15rem;
+        }
+
+        .audio-info p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: #64748b;
+        }
+
+        .audio-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.65rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        button:hover {
+            background-color: var(--primary);
+        }
+
+        button.pause-btn {
+            background-color: #f59e0b;
+            color: #1e293b;
+        }
+
+        button.pause-btn:hover {
+            background-color: #d97706;
+            color: white;
+        }
+
+        button.stop-btn {
+            background-color: #ef4444;
+        }
+
+        button.stop-btn:hover {
+            background-color: #dc2626;
+        }
+
+        select {
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+            color: var(--text);
+            background-color: #f8fafc;
+            cursor: pointer;
+        }
+
+        .intro-text {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+        }
+
+        .qa-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+            border: 2px solid transparent;
+            transition: all 0.25s ease;
+        }
+
+        .qa-card.active-reading {
+            border-color: var(--secondary);
+            background-color: var(--highlight);
+            transform: scale(1.01);
+        }
+
+        .question {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.08rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .answer {
+            color: #334155;
+            font-size: 1.05rem;
+            margin: 0;
+            padding-left: 1rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .mini-play {
+            background-color: #e2e8f0;
+            color: var(--primary);
+            padding: 0.35rem 0.7rem;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .mini-play:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .cta-section {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-radius: 14px;
+            margin-top: 2.5rem;
+        }
+
+        .cta-section h2 {
+            margin-top: 0;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #1e293b;
+            text-decoration: none;
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            margin-top: 1rem;
+            font-size: 1.05rem;
+            transition: background 0.2s;
+        }
+
+        .cta-btn:hover {
+            background-color: #d97706;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge">Testimonianza #2 • Ex Alunno (2023–2026)</div>
+    <h1>Scuola Media "Rosso di San Secondo"</h1>
+    <p>Un'esperienza recente: docenti vicini agli studenti, crescita personale e ballo di fine anno.</p>
+</header>
+
+<div class="container">
+
+    <div class="nav-bar">
+        <a href="scuola_rosso_di_san_secondo_intervista_1.html" class="nav-pill">← Torna all'Intervista #1 (1999)</a>
+    </div>
+
+    <div class="audio-box">
+        <div class="audio-top">
+            <div class="audio-info">
+                <h3>🎧 Ascolta l'intervista (Testimonianza #2 • Ex Alunno (2023–2026))</h3>
+                <p id="audio-status">Premi Play per ascoltare il dialogo con due voci.</p>
+            </div>
+            <div class="audio-controls">
+                <button onclick="playFullInterview()">▶ Ascolta tutto</button>
+                <button class="pause-btn" onclick="togglePause()" id="pause-btn">⏸ Pausa</button>
+                <button class="stop-btn" onclick="stopAudio()">⏹ Stop</button>
+                <select id="rate-select" title="Velocità di lettura">
+                    <option value="0.85">0.85x (Lenta)</option>
+                    <option value="0.95" selected>1.0x (Naturale)</option>
+                    <option value="1.15">1.15x (Veloce)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="intro-text">
+        <p><strong>Cari Genitori,</strong><br>Scopri un'altra voce della nostra comunità scolastica: un ex alunno del triennio 2023–2026 racconta la sua esperienza alla Scuola Media "Rosso di San Secondo" per aiutare i genitori nella scelta.</p>
+    </div>
+
+    <div id="interview-content">
+        <div class="qa-card">
+            <div class="question">
+                <span>1) In quale anno hai frequentato la Rosso di San Secondo?</span>
+                <button class="mini-play" onclick="playSingleCard(0)">🔊 Ascolta</button>
+            </div>
+            <p class="answer">«Ho frequentato la scuola media Rosso di San Secondo dal 2023 al 2026.»</p>
+        </div>
+
+        <div class="qa-card">
+            <div class="question">
+                <span>2) Quale insegnante ricordi ancora oggi? Perché?</span>
+                <button class="mini-play" onclick="playSingleCard(1)">🔊 Ascolta</button>
+            </div>
+            <p class="answer">«L'insegnante che ricordo maggiormente è la professoressa Intilla, perché è stata un punto di riferimento fondamentale per me. Mi ha dato tantissimi consigli che mi hanno fatto crescere molto anche come persona, aiutandomi a superare ogni momento di difficoltà con immensa pazienza, affetto e disponibilità, non soltanto in ambito scolastico, ma anche personale.»</p>
+        </div>
+
+        <div class="qa-card">
+            <div class="question">
+                <span>3) Mi racconti una piacevole esperienza vissuta alla Rosso di San Secondo?</span>
+                <button class="mini-play" onclick="playSingleCard(2)">🔊 Ascolta</button>
+            </div>
+            <p class="answer">«Un'esperienza bellissima è stata il ballo di fine anno organizzato in terza media. È stato davvero speciale perché eravamo riuniti tutti i ragazzi di terza assieme ai professori ed è stato fantastico poter trascorrere quella serata in compagnia al di fuori dell'ambito scolastico e lontano dai libri.»</p>
+        </div>
+
+        <div class="qa-card">
+            <div class="question">
+                <span>4) Quali insegnamenti e valori ti hanno trasmesso i tuoi insegnanti che metti in pratica ancora oggi?</span>
+                <button class="mini-play" onclick="playSingleCard(3)">🔊 Ascolta</button>
+            </div>
+            <p class="answer">«I miei insegnanti mi hanno trasmesso valori fondamentali come il rispetto per gli altri, l'importanza della collaborazione e la determinazione di fronte alle difficoltà. Mi hanno insegnato a non arrendermi al primo ostacolo e a credere nelle mie capacità; principi che metto in pratica ogni giorno.»</p>
+        </div>
+
+        <div class="qa-card">
+            <div class="question">
+                <span>5) Nel ricordo di un triennio costruttivo e piacevole, perché consiglieresti l'iscrizione alla Rosso di San Secondo?</span>
+                <button class="mini-play" onclick="playSingleCard(4)">🔊 Ascolta</button>
+            </div>
+            <p class="answer">«Consiglierei l'iscrizione alla Rosso di San Secondo perché è una scuola in cui i professori non si limitano a trasmettere lo studio e le nozioni didattiche, ma riescono ad andare oltre. Sono sempre disposti ad ascoltare, a starti vicino e ad aiutarti in qualsiasi momento. È un ambiente stimolante ed umano che rende l'intero percorso davvero costruttivo e piacevole.»</p>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2>Vuoi saperne di più per l'iscrizione di tuo figlio?</h2>
+        <p>Vieni a visitare l'istituto, incontra i docenti e scopri la nostra offerta formativa.</p>
+        <a href="#contatti" class="cta-btn" onclick="alert('Inserisci qui il link al modulo di iscrizione o ai contatti della segreteria!')">Richiedi Informazioni / Open Day</a>
+    </div>
+
+</div>
+
+<footer>
+    Scuola Secondaria di Primo Grado "Rosso di San Secondo" - Pagina informativa per le famiglie
+</footer>
+
+<script>
+    const synth = window.speechSynthesis;
+    const statusText = document.getElementById('audio-status');
+    const rateSelect = document.getElementById('rate-select');
+    const pauseBtn = document.getElementById('pause-btn');
+
+    let voices = [];
+    let isPlayingSequence = false;
+    let sequenceTimer = null;
+
+    function loadVoices() {
+        voices = synth.getVoices().filter(v => v.lang.toLowerCase().includes('it'));
+    }
+
+    loadVoices();
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function getBestVoices() {
+        if (voices.length === 0) loadVoices();
+        const preferred = voices.filter(v =>
+            v.name.includes('Natural') ||
+            v.name.includes('Neural') ||
+            v.name.includes('Google') ||
+            v.name.includes('Elsa') ||
+            v.name.includes('Diego') ||
+            v.name.includes('Alice') ||
+            v.name.includes('Luca')
+        );
+        const pool = preferred.length > 0 ? preferred : voices;
+        const interviewerVoice = pool[0] || null;
+        const studentVoice = pool.length > 1 ? pool[1] : (pool[0] || null);
+        return { interviewerVoice, studentVoice };
+    }
+
+    function clearHighlights() {
+        document.querySelectorAll('.qa-card').forEach(c => c.classList.remove('active-reading'));
+    }
+
+    function speakUtterance(text, role, onDone) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'it-IT';
+        const baseRate = parseFloat(rateSelect.value);
+        const { interviewerVoice, studentVoice } = getBestVoices();
+
+        if (role === 'interviewer') {
+            if (interviewerVoice) utterance.voice = interviewerVoice;
+            utterance.pitch = 1.08;
+            utterance.rate = baseRate * 1.02;
+        } else {
+            if (studentVoice) utterance.voice = studentVoice;
+            utterance.pitch = 0.94;
+            utterance.rate = baseRate * 0.96;
+        }
+
+        utterance.onend = () => {
+            if (onDone) onDone();
+        };
+
+        utterance.onerror = () => {
+            if (onDone) onDone();
+        };
+
+        synth.speak(utterance);
+    }
+
+    function playSingleCard(index) {
+        stopAudio();
+        const cards = document.querySelectorAll('.qa-card');
+        const card = cards[index];
+        if (!card) return;
+
+        isPlayingSequence = true;
+        card.classList.add('active-reading');
+        statusText.textContent = "🔊 Riproduzione domanda e risposta...";
+        statusText.style.color = "#2563eb";
+
+        const qText = card.querySelector('.question span').innerText.replace(/^\d+\)\s*/, '');
+        const aText = card.querySelector('.answer').innerText.replace(/[«»“”]/g, '');
+
+        speakUtterance(qText, 'interviewer', () => {
+            if (!isPlayingSequence) return;
+            sequenceTimer = setTimeout(() => {
+                speakUtterance(aText, 'student', () => {
+                    clearHighlights();
+                    isPlayingSequence = false;
+                    statusText.textContent = "Riproduzione completata.";
+                    statusText.style.color = "#64748b";
+                });
+            }, 450);
+        });
+    }
+
+    function playFullInterview() {
+        stopAudio();
+        const cards = document.querySelectorAll('.qa-card');
+        isPlayingSequence = true;
+        statusText.textContent = "🔊 Riproduzione intervista completa in corso...";
+        statusText.style.color = "#2563eb";
+
+        let currentIndex = 0;
+
+        function nextStep() {
+            if (!isPlayingSequence || currentIndex >= cards.length) {
+                clearHighlights();
+                isPlayingSequence = false;
+                statusText.textContent = "Intervista completata.";
+                statusText.style.color = "#64748b";
+                return;
+            }
+
+            clearHighlights();
+            const card = cards[currentIndex];
+            card.classList.add('active-reading');
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            const qText = card.querySelector('.question span').innerText.replace(/^\d+\)\s*/, '');
+            const aText = card.querySelector('.answer').innerText.replace(/[«»“”]/g, '');
+
+            speakUtterance(qText, 'interviewer', () => {
+                if (!isPlayingSequence) return;
+                sequenceTimer = setTimeout(() => {
+                    speakUtterance(aText, 'student', () => {
+                        if (!isPlayingSequence) return;
+                        currentIndex++;
+                        sequenceTimer = setTimeout(nextStep, 700);
+                    });
+                }, 450);
+            });
+        }
+
+        nextStep();
+    }
+
+    function togglePause() {
+        if (synth.speaking && !synth.paused) {
+            synth.pause();
+            pauseBtn.textContent = "▶ Riprendi";
+            statusText.textContent = "⏸ Audio in pausa.";
+        } else if (synth.paused) {
+            synth.resume();
+            pauseBtn.textContent = "⏸ Pausa";
+            statusText.textContent = "🔊 Riproduzione ripresa...";
+        }
+    }
+
+    function stopAudio() {
+        isPlayingSequence = false;
+        if (sequenceTimer) clearTimeout(sequenceTimer);
+        synth.cancel();
+        clearHighlights();
+        pauseBtn.textContent = "⏸ Pausa";
+        statusText.textContent = "Premi Play per ascoltare il dialogo con due voci.";
+        statusText.style.color = "#64748b";
+    }
+</script>
+
+</body>
+</html>
